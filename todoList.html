@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do List</title>
+  <style>
+    * {
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #ece9e6, #ffffff); /* fixed */
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    #todoBox {
+      background-color: white;
+      border-radius: 20px;
+      width: 400px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #1e3c72;
+      font-size: 24px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    #taskInput {
+      width: 70%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    #addBtn {
+      background-color: #008080;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin-left: 5px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #addBtn:hover {
+      background-color: #006666;
+    }
+
+    #taskList {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    #taskList li {
+      background: #f5f5f5;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: green;
+    }
+
+    .deleteBtn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .deleteBtn:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+  <div id="todoBox">
+    <h1>My To-Do List</h1>
+    <input type="text" id="taskInput" placeholder="Enter your task">
+    <button id="addBtn">Add Task</button>
+
+    <ul id="taskList">
+      <!-- tasks will be added here -->
+    </ul>
+  </div>
+
+  <script>
+  const taskInput = document.getElementById("taskInput");
+  const addBtn = document.getElementById("addBtn");
+  const taskList = document.getElementById("taskList");
+
+  // Load tasks when page refreshes
+  window.onload = function() {
+    if (localStorage.getItem("tasks")) {
+      taskList.innerHTML = localStorage.getItem("tasks");
+    }
+  };
+
+  addBtn.addEventListener("click", function() {
+    if (taskInput.value.trim() !== "") {
+      let li = document.createElement("li");
+      li.innerText = taskInput.value;
+
+      taskList.appendChild(li);
+      taskInput.value = "";
+
+      // Save to localStorage
+      localStorage.setItem("tasks", taskList.innerHTML);
+    }
+  });
+</script>
+
+</body>
+</html>
